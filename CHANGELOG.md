@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.1.6, 2026-12-04
+
+- Added the FLUX.3.1 image endpoint: `Client.Flux31ImageV1Flux31ImagePost` and `Client.Flux31ImageV1Flux31ImagePostWithBody`, plus `ClientWithResponses.Flux31ImageV1Flux31ImagePostWithResponse` and `ClientWithResponses.Flux31ImageV1Flux31ImagePostWithBodyWithResponse`.
+- Added the request builders `NewFlux31ImageV1Flux31ImagePostRequest` and `NewFlux31ImageV1Flux31ImagePostRequestWithBody`, the parser `ParseFlux31ImageV1Flux31ImagePostResponse`, and the types `Flux31ImageV1Flux31ImagePostResponse`, `Flux31ImageV1Flux31ImagePostJSONRequestBody` and `Flux31ImageV1Flux31ImagePost200JSONResponseBody`.
+- Added the request type `Flux31ImageInputs` and `Flux31BoundingBox`. `Flux31ImageInputs` has `Prompt`, `Images`, `Mask`, `AspectRatio`, `Resolution`, `Width`, `Height`, `Mode`, `Grounding`, `BoundingBoxes`, `OutputFormat`, `SafetyTolerance`, `User`, `Version` and webhook fields.
+- Added the enums `Flux31ImageInputsAspectRatio`, `Flux31ImageInputsGrounding`, `Flux31ImageInputsMode`, `Flux31ImageInputsOutputFormat`, `Flux31ImageInputsResolution` and `Flux31ImageInputsVersion`, each with constants and a `Valid` method.
+- Added the union type `Flux31ImageInputs_Images`, which holds one image or a list of images.
+- `ClientInterface` and `ClientWithResponsesInterface` gained the four new methods. Code that implements these interfaces, such as a mock, must add them.
+
 ## v0.1.5, 2026-11-20
 
 - Raised the minimum Go version in `go.mod` from 1.26.10 to 1.26.11. Go 1.26.10 has GO-2026-6859, a `net/http` crash from a `MaxBytesReader` header race, which `govulncheck` reports.

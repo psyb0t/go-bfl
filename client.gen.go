@@ -17,6 +17,198 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for Flux31ImageInputsAspectRatio.
+const (
+	Flux31ImageInputsAspectRatioAuto            Flux31ImageInputsAspectRatio = "auto"
+	Flux31ImageInputsAspectRatioMatchFirstImage Flux31ImageInputsAspectRatio = "match_first_image"
+	Flux31ImageInputsAspectRatioN11             Flux31ImageInputsAspectRatio = "1:1"
+	Flux31ImageInputsAspectRatioN12             Flux31ImageInputsAspectRatio = "1:2"
+	Flux31ImageInputsAspectRatioN169            Flux31ImageInputsAspectRatio = "16:9"
+	Flux31ImageInputsAspectRatioN21             Flux31ImageInputsAspectRatio = "2:1"
+	Flux31ImageInputsAspectRatioN219            Flux31ImageInputsAspectRatio = "21:9"
+	Flux31ImageInputsAspectRatioN23             Flux31ImageInputsAspectRatio = "2:3"
+	Flux31ImageInputsAspectRatioN32             Flux31ImageInputsAspectRatio = "3:2"
+	Flux31ImageInputsAspectRatioN34             Flux31ImageInputsAspectRatio = "3:4"
+	Flux31ImageInputsAspectRatioN43             Flux31ImageInputsAspectRatio = "4:3"
+	Flux31ImageInputsAspectRatioN45             Flux31ImageInputsAspectRatio = "4:5"
+	Flux31ImageInputsAspectRatioN54             Flux31ImageInputsAspectRatio = "5:4"
+	Flux31ImageInputsAspectRatioN57             Flux31ImageInputsAspectRatio = "5:7"
+	Flux31ImageInputsAspectRatioN75             Flux31ImageInputsAspectRatio = "7:5"
+	Flux31ImageInputsAspectRatioN916            Flux31ImageInputsAspectRatio = "9:16"
+	Flux31ImageInputsAspectRatioN921            Flux31ImageInputsAspectRatio = "9:21"
+)
+
+// Valid indicates whether the value is a known member of the Flux31ImageInputsAspectRatio enum.
+func (e Flux31ImageInputsAspectRatio) Valid() bool {
+	switch e {
+	case Flux31ImageInputsAspectRatioAuto:
+		return true
+	case Flux31ImageInputsAspectRatioMatchFirstImage:
+		return true
+	case Flux31ImageInputsAspectRatioN11:
+		return true
+	case Flux31ImageInputsAspectRatioN12:
+		return true
+	case Flux31ImageInputsAspectRatioN169:
+		return true
+	case Flux31ImageInputsAspectRatioN21:
+		return true
+	case Flux31ImageInputsAspectRatioN219:
+		return true
+	case Flux31ImageInputsAspectRatioN23:
+		return true
+	case Flux31ImageInputsAspectRatioN32:
+		return true
+	case Flux31ImageInputsAspectRatioN34:
+		return true
+	case Flux31ImageInputsAspectRatioN43:
+		return true
+	case Flux31ImageInputsAspectRatioN45:
+		return true
+	case Flux31ImageInputsAspectRatioN54:
+		return true
+	case Flux31ImageInputsAspectRatioN57:
+		return true
+	case Flux31ImageInputsAspectRatioN75:
+		return true
+	case Flux31ImageInputsAspectRatioN916:
+		return true
+	case Flux31ImageInputsAspectRatioN921:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31ImageInputsGrounding.
+const (
+	Flux31ImageInputsGroundingAuto  Flux31ImageInputsGrounding = "auto"
+	Flux31ImageInputsGroundingForce Flux31ImageInputsGrounding = "force"
+	Flux31ImageInputsGroundingOff   Flux31ImageInputsGrounding = "off"
+)
+
+// Valid indicates whether the value is a known member of the Flux31ImageInputsGrounding enum.
+func (e Flux31ImageInputsGrounding) Valid() bool {
+	switch e {
+	case Flux31ImageInputsGroundingAuto:
+		return true
+	case Flux31ImageInputsGroundingForce:
+		return true
+	case Flux31ImageInputsGroundingOff:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31ImageInputsMode.
+const (
+	Flux31ImageInputsModeFast    Flux31ImageInputsMode = "fast"
+	Flux31ImageInputsModeQuality Flux31ImageInputsMode = "quality"
+)
+
+// Valid indicates whether the value is a known member of the Flux31ImageInputsMode enum.
+func (e Flux31ImageInputsMode) Valid() bool {
+	switch e {
+	case Flux31ImageInputsModeFast:
+		return true
+	case Flux31ImageInputsModeQuality:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31ImageInputsOutputFormat.
+const (
+	Flux31ImageInputsOutputFormatJpeg Flux31ImageInputsOutputFormat = "jpeg"
+	Flux31ImageInputsOutputFormatPng  Flux31ImageInputsOutputFormat = "png"
+)
+
+// Valid indicates whether the value is a known member of the Flux31ImageInputsOutputFormat enum.
+func (e Flux31ImageInputsOutputFormat) Valid() bool {
+	switch e {
+	case Flux31ImageInputsOutputFormatJpeg:
+		return true
+	case Flux31ImageInputsOutputFormatPng:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31ImageInputsResolution.
+const (
+	Flux31ImageInputsResolutionAuto            Flux31ImageInputsResolution = "auto"
+	Flux31ImageInputsResolutionFhd             Flux31ImageInputsResolution = "fhd"
+	Flux31ImageInputsResolutionHd              Flux31ImageInputsResolution = "hd"
+	Flux31ImageInputsResolutionMatchFirstImage Flux31ImageInputsResolution = "match_first_image"
+	Flux31ImageInputsResolutionN12MP           Flux31ImageInputsResolution = "12MP"
+	Flux31ImageInputsResolutionN16MP           Flux31ImageInputsResolution = "16MP"
+	Flux31ImageInputsResolutionN1MP            Flux31ImageInputsResolution = "1MP"
+	Flux31ImageInputsResolutionN1k             Flux31ImageInputsResolution = "1k"
+	Flux31ImageInputsResolutionN2MP            Flux31ImageInputsResolution = "2MP"
+	Flux31ImageInputsResolutionN2k             Flux31ImageInputsResolution = "2k"
+	Flux31ImageInputsResolutionN4MP            Flux31ImageInputsResolution = "4MP"
+	Flux31ImageInputsResolutionN4k             Flux31ImageInputsResolution = "4k"
+	Flux31ImageInputsResolutionN8MP            Flux31ImageInputsResolution = "8MP"
+	Flux31ImageInputsResolutionQhd             Flux31ImageInputsResolution = "qhd"
+	Flux31ImageInputsResolutionUhd             Flux31ImageInputsResolution = "uhd"
+)
+
+// Valid indicates whether the value is a known member of the Flux31ImageInputsResolution enum.
+func (e Flux31ImageInputsResolution) Valid() bool {
+	switch e {
+	case Flux31ImageInputsResolutionAuto:
+		return true
+	case Flux31ImageInputsResolutionFhd:
+		return true
+	case Flux31ImageInputsResolutionHd:
+		return true
+	case Flux31ImageInputsResolutionMatchFirstImage:
+		return true
+	case Flux31ImageInputsResolutionN12MP:
+		return true
+	case Flux31ImageInputsResolutionN16MP:
+		return true
+	case Flux31ImageInputsResolutionN1MP:
+		return true
+	case Flux31ImageInputsResolutionN1k:
+		return true
+	case Flux31ImageInputsResolutionN2MP:
+		return true
+	case Flux31ImageInputsResolutionN2k:
+		return true
+	case Flux31ImageInputsResolutionN4MP:
+		return true
+	case Flux31ImageInputsResolutionN4k:
+		return true
+	case Flux31ImageInputsResolutionN8MP:
+		return true
+	case Flux31ImageInputsResolutionQhd:
+		return true
+	case Flux31ImageInputsResolutionUhd:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31ImageInputsVersion.
+const (
+	Flux31ImageInputsVersionLatest Flux31ImageInputsVersion = "latest"
+)
+
+// Valid indicates whether the value is a known member of the Flux31ImageInputsVersion enum.
+func (e Flux31ImageInputsVersion) Valid() bool {
+	switch e {
+	case Flux31ImageInputsVersionLatest:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Flux3ImageInputsAspectRatio0.
 const (
 	Flux3ImageInputsAspectRatio0N11  Flux3ImageInputsAspectRatio0 = "1:1"
@@ -1125,6 +1317,107 @@ type Flux2KleinTryonInputs struct {
 	WebhookUrl *string `json:"webhook_url,omitempty"`
 }
 
+// Flux31BoundingBox Where one object goes in the output.
+type Flux31BoundingBox struct {
+	// Bbox Box in the output: [y_min, x_min, y_max, x_max], 0-1 from the top-left corner.
+	Bbox *[]float64 `json:"bbox,omitempty"`
+
+	// Desc Description of the object.
+	Desc *string `json:"desc,omitempty"`
+
+	// From Edits: `ref_image_N` for an object from input image N, or `target` for a new object. Used with `src_bbox` / `tgt_bbox` instead of `bbox`.
+	From *string `json:"from,omitempty"`
+
+	// Id Name of the object. Default: `obj_N`, N = its position.
+	Id *string `json:"id,omitempty"`
+
+	// SrcBbox Edits: box of the object in its input image, same format as `bbox`.
+	SrcBbox *[]float64 `json:"src_bbox,omitempty"`
+
+	// TgtBbox Edits: box of the object in the output, same format as `bbox`.
+	TgtBbox *[]float64 `json:"tgt_bbox,omitempty"`
+}
+
+// Flux31ImageInputs FLUX 3.1 Image: text-to-image, or editing with up to 10 images.
+type Flux31ImageInputs struct {
+	// AspectRatio Output aspect ratio. `auto`: chosen from the prompt. `match_first_image`: the first image's. Ignored when `width` and `height` are set.
+	AspectRatio *Flux31ImageInputsAspectRatio `json:"aspect_ratio,omitempty"`
+
+	// BoundingBoxes Where objects go in the output, at most 32 boxes.
+	BoundingBoxes *[]Flux31BoundingBox `json:"bounding_boxes,omitempty"`
+
+	// Grounding Web lookups for reference images and facts. `auto`: the model decides per request. `force`: always look things up. `off`: never look anything up.
+	Grounding *Flux31ImageInputsGrounding `json:"grounding,omitempty"`
+
+	// Height Output height in pixels; set together with `width`.
+	Height *int `json:"height,omitempty"`
+
+	// Images Input image(s), up to 10 (9 with `mask`): URL or base64, 20 MB each at most.
+	Images *Flux31ImageInputs_Images `json:"images,omitempty"`
+
+	// Mask Mask for a local edit. Image 1 (the first of `images`) is the target image of the local edit: white may change, black is kept. URL or base64, at image 1's aspect ratio. With `mask`, `images` takes at most 9 images: the mask counts as image 10. A black-and-white mask can also be sent as one of `images`.
+	Mask *string `json:"mask,omitempty"`
+
+	// Mode Speed and quality trade-off.
+	Mode *Flux31ImageInputsMode `json:"mode,omitempty"`
+
+	// OutputFormat Output image format.
+	OutputFormat *Flux31ImageInputsOutputFormat `json:"output_format,omitempty"`
+
+	// Prompt Free-form prompt describing the image.
+	Prompt string `json:"prompt"`
+
+	// Resolution Output size. `1MP` to `16MP`: megapixels. `1k` / `2k` / `4k`: the pixels of a 1024 / 2048 / 4096 square. `hd` / `fhd` / `qhd` / `uhd`: 1280x720 / 1920x1080 / 2560x1440 / 3840x2160, which also sets the aspect ratio. `match_first_image`: the first image's pixel count. `auto`: chosen from the prompt. Ignored when `width` and `height` are set.
+	Resolution *Flux31ImageInputsResolution `json:"resolution,omitempty"`
+
+	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
+
+	// User Opaque identifier for the end user supplied by the calling platform.
+	User *string `json:"user,omitempty"`
+
+	// Version Version of the endpoint's behavior.
+	Version *Flux31ImageInputsVersion `json:"version,omitempty"`
+
+	// WebhookSecret Optional secret for webhook signature verification
+	WebhookSecret *string `json:"webhook_secret,omitempty"`
+
+	// WebhookUrl URL to receive webhook notifications
+	WebhookUrl *string `json:"webhook_url,omitempty"`
+
+	// Width Output width in pixels; set together with `height`. width x height: 250000 to 16822272 pixels, aspect ratio within 8:1.
+	Width *int `json:"width,omitempty"`
+}
+
+// Flux31ImageInputsAspectRatio Output aspect ratio. `auto`: chosen from the prompt. `match_first_image`: the first image's. Ignored when `width` and `height` are set.
+type Flux31ImageInputsAspectRatio string
+
+// Flux31ImageInputsGrounding Web lookups for reference images and facts. `auto`: the model decides per request. `force`: always look things up. `off`: never look anything up.
+type Flux31ImageInputsGrounding string
+
+// Flux31ImageInputsImages0 defines model for Flux31ImageInputs.Images.0.
+type Flux31ImageInputsImages0 = string
+
+// Flux31ImageInputsImages1 defines model for Flux31ImageInputs.Images.1.
+type Flux31ImageInputsImages1 = []string
+
+// Flux31ImageInputs_Images Input image(s), up to 10 (9 with `mask`): URL or base64, 20 MB each at most.
+type Flux31ImageInputs_Images struct {
+	union json.RawMessage
+}
+
+// Flux31ImageInputsMode Speed and quality trade-off.
+type Flux31ImageInputsMode string
+
+// Flux31ImageInputsOutputFormat Output image format.
+type Flux31ImageInputsOutputFormat string
+
+// Flux31ImageInputsResolution Output size. `1MP` to `16MP`: megapixels. `1k` / `2k` / `4k`: the pixels of a 1024 / 2048 / 4096 square. `hd` / `fhd` / `qhd` / `uhd`: 1280x720 / 1920x1080 / 2560x1440 / 3840x2160, which also sets the aspect ratio. `match_first_image`: the first image's pixel count. `auto`: chosen from the prompt. Ignored when `width` and `height` are set.
+type Flux31ImageInputsResolution string
+
+// Flux31ImageInputsVersion Version of the endpoint's behavior.
+type Flux31ImageInputsVersion string
+
 // Flux3ImageInputs defines model for Flux3ImageInputs.
 type Flux3ImageInputs struct {
 	// AspectRatio Output aspect ratio. Under `auto` a ratio the prompt asks for wins, otherwise the output keeps the first reference image's framing; without references the prompt decides, else 1:1.
@@ -1968,6 +2261,11 @@ type Flux3VideoV1Flux3VideoPost200JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// Flux31ImageV1Flux31ImagePost200JSONResponseBody defines parameters for Flux31ImageV1Flux31ImagePost.
+type Flux31ImageV1Flux31ImagePost200JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // FluxDevV1FluxDevPost200JSONResponseBody defines parameters for FluxDevV1FluxDevPost.
 type FluxDevV1FluxDevPost200JSONResponseBody struct {
 	union json.RawMessage
@@ -2086,6 +2384,9 @@ type Flux3ImageKleinV1Flux3ImageKleinPostJSONRequestBody = Flux3ImageKleinInputs
 // Flux3VideoV1Flux3VideoPostJSONRequestBody defines body for Flux3VideoV1Flux3VideoPost for application/json ContentType.
 type Flux3VideoV1Flux3VideoPostJSONRequestBody = Flux3VideoInputsBody
 
+// Flux31ImageV1Flux31ImagePostJSONRequestBody defines body for Flux31ImageV1Flux31ImagePost for application/json ContentType.
+type Flux31ImageV1Flux31ImagePostJSONRequestBody = Flux31ImageInputs
+
 // FluxDevV1FluxDevPostJSONRequestBody defines body for FluxDevV1FluxDevPost for application/json ContentType.
 type FluxDevV1FluxDevPostJSONRequestBody = FluxDevInputs
 
@@ -2130,6 +2431,68 @@ type GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostJSONRequestBody = Flux2KleinTryon
 
 // GenerateFluxToolsVtoV2V1FluxToolsVtoV2PostJSONRequestBody defines body for GenerateFluxToolsVtoV2V1FluxToolsVtoV2Post for application/json ContentType.
 type GenerateFluxToolsVtoV2V1FluxToolsVtoV2PostJSONRequestBody = Flux2KleinTryonInputs
+
+// AsFlux31ImageInputsImages0 returns the union data inside the Flux31ImageInputs_Images as a Flux31ImageInputsImages0
+func (t Flux31ImageInputs_Images) AsFlux31ImageInputsImages0() (Flux31ImageInputsImages0, error) {
+	var body Flux31ImageInputsImages0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFlux31ImageInputsImages0 overwrites any union data inside the Flux31ImageInputs_Images as the provided Flux31ImageInputsImages0
+func (t *Flux31ImageInputs_Images) FromFlux31ImageInputsImages0(v Flux31ImageInputsImages0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFlux31ImageInputsImages0 performs a merge with any union data inside the Flux31ImageInputs_Images, using the provided Flux31ImageInputsImages0
+func (t *Flux31ImageInputs_Images) MergeFlux31ImageInputsImages0(v Flux31ImageInputsImages0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFlux31ImageInputsImages1 returns the union data inside the Flux31ImageInputs_Images as a Flux31ImageInputsImages1
+func (t Flux31ImageInputs_Images) AsFlux31ImageInputsImages1() (Flux31ImageInputsImages1, error) {
+	var body Flux31ImageInputsImages1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFlux31ImageInputsImages1 overwrites any union data inside the Flux31ImageInputs_Images as the provided Flux31ImageInputsImages1
+func (t *Flux31ImageInputs_Images) FromFlux31ImageInputsImages1(v Flux31ImageInputsImages1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFlux31ImageInputsImages1 performs a merge with any union data inside the Flux31ImageInputs_Images, using the provided Flux31ImageInputsImages1
+func (t *Flux31ImageInputs_Images) MergeFlux31ImageInputsImages1(v Flux31ImageInputsImages1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Flux31ImageInputs_Images) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Flux31ImageInputs_Images) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
 
 // AsFlux3ImageInputsAspectRatio0 returns the union data inside the Flux3ImageInputs_AspectRatio as a Flux3ImageInputsAspectRatio0
 func (t Flux3ImageInputs_AspectRatio) AsFlux3ImageInputsAspectRatio0() (Flux3ImageInputsAspectRatio0, error) {
@@ -3596,6 +3959,68 @@ func (t *Flux3VideoV1Flux3VideoPost200JSONResponseBody) UnmarshalJSON(b []byte) 
 	return err
 }
 
+// AsAsyncResponse returns the union data inside the Flux31ImageV1Flux31ImagePost200JSONResponseBody as a AsyncResponse
+func (t Flux31ImageV1Flux31ImagePost200JSONResponseBody) AsAsyncResponse() (AsyncResponse, error) {
+	var body AsyncResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsyncResponse overwrites any union data inside the Flux31ImageV1Flux31ImagePost200JSONResponseBody as the provided AsyncResponse
+func (t *Flux31ImageV1Flux31ImagePost200JSONResponseBody) FromAsyncResponse(v AsyncResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsyncResponse performs a merge with any union data inside the Flux31ImageV1Flux31ImagePost200JSONResponseBody, using the provided AsyncResponse
+func (t *Flux31ImageV1Flux31ImagePost200JSONResponseBody) MergeAsyncResponse(v AsyncResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAsyncWebhookResponse returns the union data inside the Flux31ImageV1Flux31ImagePost200JSONResponseBody as a AsyncWebhookResponse
+func (t Flux31ImageV1Flux31ImagePost200JSONResponseBody) AsAsyncWebhookResponse() (AsyncWebhookResponse, error) {
+	var body AsyncWebhookResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsyncWebhookResponse overwrites any union data inside the Flux31ImageV1Flux31ImagePost200JSONResponseBody as the provided AsyncWebhookResponse
+func (t *Flux31ImageV1Flux31ImagePost200JSONResponseBody) FromAsyncWebhookResponse(v AsyncWebhookResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsyncWebhookResponse performs a merge with any union data inside the Flux31ImageV1Flux31ImagePost200JSONResponseBody, using the provided AsyncWebhookResponse
+func (t *Flux31ImageV1Flux31ImagePost200JSONResponseBody) MergeAsyncWebhookResponse(v AsyncWebhookResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Flux31ImageV1Flux31ImagePost200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Flux31ImageV1Flux31ImagePost200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsAsyncResponse returns the union data inside the FluxDevV1FluxDevPost200JSONResponseBody as a AsyncResponse
 func (t FluxDevV1FluxDevPost200JSONResponseBody) AsAsyncResponse() (AsyncResponse, error) {
 	var body AsyncResponse
@@ -4872,6 +5297,24 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/flux-3-video (the `Flux3VideoV1Flux3VideoPost` operationId).
 	Flux3VideoV1Flux3VideoPost(ctx context.Context, body Flux3VideoV1Flux3VideoPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// Flux31ImageV1Flux31ImagePostWithBody Generate or edit an image with FLUX 3.1.
+	//
+	// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+	Flux31ImageV1Flux31ImagePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// Flux31ImageV1Flux31ImagePost Generate or edit an image with FLUX 3.1.
+	//
+	// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+	Flux31ImageV1Flux31ImagePost(ctx context.Context, body Flux31ImageV1Flux31ImagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FluxDevV1FluxDevPostWithBody Generate an image with FLUX.1 [dev]
 	//
 	// Submits an image generation task with FLUX.1 [dev].
@@ -5597,6 +6040,44 @@ func (c *Client) Flux3VideoV1Flux3VideoPostWithBody(ctx context.Context, content
 // Corresponds with POST /v1/flux-3-video (the `Flux3VideoV1Flux3VideoPost` operationId).
 func (c *Client) Flux3VideoV1Flux3VideoPost(ctx context.Context, body Flux3VideoV1Flux3VideoPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFlux3VideoV1Flux3VideoPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Flux31ImageV1Flux31ImagePostWithBody Generate or edit an image with FLUX 3.1.
+//
+// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+func (c *Client) Flux31ImageV1Flux31ImagePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlux31ImageV1Flux31ImagePostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Flux31ImageV1Flux31ImagePost Generate or edit an image with FLUX 3.1.
+//
+// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+func (c *Client) Flux31ImageV1Flux31ImagePost(ctx context.Context, body Flux31ImageV1Flux31ImagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlux31ImageV1Flux31ImagePostRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6728,6 +7209,46 @@ func NewFlux3VideoV1Flux3VideoPostRequestWithBody(server string, contentType str
 	return req, nil
 }
 
+// NewFlux31ImageV1Flux31ImagePostRequest calls the generic Flux31ImageV1Flux31ImagePost builder with application/json body
+func NewFlux31ImageV1Flux31ImagePostRequest(server string, body Flux31ImageV1Flux31ImagePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFlux31ImageV1Flux31ImagePostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFlux31ImageV1Flux31ImagePostRequestWithBody constructs an http.Request for the Flux31ImageV1Flux31ImagePost method, with any body, and a specified content type
+func NewFlux31ImageV1Flux31ImagePostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/flux-3.1-image")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewFluxDevV1FluxDevPostRequest calls the generic FluxDevV1FluxDevPost builder with application/json body
 func NewFluxDevV1FluxDevPostRequest(server string, body FluxDevV1FluxDevPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -7663,6 +8184,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/flux-3-video (the `Flux3VideoV1Flux3VideoPost` operationId).
 	Flux3VideoV1Flux3VideoPostWithResponse(ctx context.Context, body Flux3VideoV1Flux3VideoPostJSONRequestBody, reqEditors ...RequestEditorFn) (*Flux3VideoV1Flux3VideoPostResponse, error)
 
+	// Flux31ImageV1Flux31ImagePostWithBodyWithResponse Generate or edit an image with FLUX 3.1.
+	//
+	// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+	Flux31ImageV1Flux31ImagePostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Flux31ImageV1Flux31ImagePostResponse, error)
+
+	// Flux31ImageV1Flux31ImagePostWithResponse Generate or edit an image with FLUX 3.1.
+	//
+	// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+	Flux31ImageV1Flux31ImagePostWithResponse(ctx context.Context, body Flux31ImageV1Flux31ImagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*Flux31ImageV1Flux31ImagePostResponse, error)
+
 	// FluxDevV1FluxDevPostWithBodyWithResponse Generate an image with FLUX.1 [dev]
 	//
 	// Submits an image generation task with FLUX.1 [dev].
@@ -8563,6 +9102,54 @@ func (r Flux3VideoV1Flux3VideoPostResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r Flux3VideoV1Flux3VideoPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Flux31ImageV1Flux31ImagePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Flux31ImageV1Flux31ImagePost200JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Flux31ImageV1Flux31ImagePostResponse) GetJSON200() *Flux31ImageV1Flux31ImagePost200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r Flux31ImageV1Flux31ImagePostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r Flux31ImageV1Flux31ImagePostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Flux31ImageV1Flux31ImagePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Flux31ImageV1Flux31ImagePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Flux31ImageV1Flux31ImagePostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -9736,6 +10323,36 @@ func (c *ClientWithResponses) Flux3VideoV1Flux3VideoPostWithResponse(ctx context
 	return ParseFlux3VideoV1Flux3VideoPostResponse(rsp)
 }
 
+// Flux31ImageV1Flux31ImagePostWithBodyWithResponse Generate or edit an image with FLUX 3.1.
+//
+// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+func (c *ClientWithResponses) Flux31ImageV1Flux31ImagePostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Flux31ImageV1Flux31ImagePostResponse, error) {
+	rsp, err := c.Flux31ImageV1Flux31ImagePostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlux31ImageV1Flux31ImagePostResponse(rsp)
+}
+
+// Flux31ImageV1Flux31ImagePostWithResponse Generate or edit an image with FLUX 3.1.
+//
+// Submits a FLUX 3.1 image task: a prompt, optionally with images.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
+func (c *ClientWithResponses) Flux31ImageV1Flux31ImagePostWithResponse(ctx context.Context, body Flux31ImageV1Flux31ImagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*Flux31ImageV1Flux31ImagePostResponse, error) {
+	rsp, err := c.Flux31ImageV1Flux31ImagePost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlux31ImageV1Flux31ImagePostResponse(rsp)
+}
+
 // FluxDevV1FluxDevPostWithBodyWithResponse Generate an image with FLUX.1 [dev]
 //
 // Submits an image generation task with FLUX.1 [dev].
@@ -10621,6 +11238,39 @@ func ParseFlux3VideoV1Flux3VideoPostResponse(rsp *http.Response) (*Flux3VideoV1F
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Flux3VideoV1Flux3VideoPost200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFlux31ImageV1Flux31ImagePostResponse parses an HTTP response from a Flux31ImageV1Flux31ImagePostWithResponse call
+func ParseFlux31ImageV1Flux31ImagePostResponse(rsp *http.Response) (*Flux31ImageV1Flux31ImagePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Flux31ImageV1Flux31ImagePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flux31ImageV1Flux31ImagePost200JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
