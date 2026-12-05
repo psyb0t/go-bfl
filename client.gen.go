@@ -1030,9 +1030,7 @@ type FinetuneFluxUltraInput struct {
 	// PromptUpsampling Whether to perform upsampling on the prompt. If active, automatically modifies the prompt for more creative generation
 	PromptUpsampling *bool `json:"prompt_upsampling,omitempty"`
 
-	// SafetyTolerance Tolerance level for input and output moderation. Between 0 and 6, 0 being most strict, 6 being least strict.
-	//
-	// Example: 2
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 6.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility. If not provided, a random seed will be used.
@@ -1060,7 +1058,7 @@ type Flux2DeblurInputs struct {
 	Image        string        `json:"image"`
 	OutputFormat *OutputFormat `json:"output_format,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 5.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1090,7 +1088,7 @@ type Flux2EraseInputs struct {
 	Mask         string        `json:"mask"`
 	OutputFormat *OutputFormat `json:"output_format,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 5.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1154,7 +1152,7 @@ type Flux2FlexInputs struct {
 	// PromptUpsampling Whether to use prompt upsampling.
 	PromptUpsampling *bool `json:"prompt_upsampling,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 5.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1218,7 +1216,7 @@ type Flux2Inputs struct {
 	// Example: ein fantastisches bild
 	Prompt string `json:"prompt"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 5.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1262,7 +1260,7 @@ type Flux2KleinInputs struct {
 	// Example: ein fantastisches bild
 	Prompt string `json:"prompt"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 5.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1299,7 +1297,7 @@ type Flux2KleinTryonInputs struct {
 	// Example: TRY-ON: The person of image 1 wearing the garments of image 2.
 	Prompt string `json:"prompt"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 5.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1370,7 +1368,7 @@ type Flux31ImageInputs struct {
 	// Resolution Output size. `1MP` to `16MP`: megapixels. `1k` / `2k` / `4k`: the pixels of a 1024 / 2048 / 4096 square. `hd` / `fhd` / `qhd` / `uhd`: 1280x720 / 1920x1080 / 2560x1440 / 3840x2160, which also sets the aspect ratio. `match_first_image`: the first image's pixel count. `auto`: chosen from the prompt. Ignored when `width` and `height` are set.
 	Resolution *Flux31ImageInputsResolution `json:"resolution,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -1438,7 +1436,7 @@ type Flux3ImageInputs struct {
 	// Resolution Image resolution class, an equal-pixel-area tier: `768sq`, `1k` (default), `1.5k`, `2k`, or `4k`. Exact dimensions vary with the aspect ratio. `match_input` (edits only): the output keeps the first reference's own size (shrunk to 4 MP when larger), or its nearest tier when aspect_ratio is set. Ignored when width and height are set.
 	Resolution *Flux3ImageInputsResolution `json:"resolution,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -1499,7 +1497,7 @@ type Flux3ImageKleinInputs struct {
 	// Resolution Equal-area size tier, as in flux-3-image: `768sq`, `1k`, `1.5k`, `2k` or `4k`. Omitted: `1k` for text-to-image; for edits the first reference's own size, or its nearest tier when aspect_ratio is set. Ignored when width and height are set.
 	Resolution *Flux3ImageKleinInputsResolution `json:"resolution,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Seed for reproducibility; random when omitted.
@@ -1554,7 +1552,7 @@ type Flux3VideoDraftEnhanceInputs struct {
 	// Resolution Video resolution class of the enhanced result: `fhd` (default), `qhd`, and `uhd` finish the reproduced generation with the video upsampler at that canvas, `hd` returns it without that pass. The reproduced generation is identical whichever is chosen; only the finishing pass differs.
 	Resolution *Flux3VideoDraftEnhanceInputsResolution `json:"resolution,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -1595,7 +1593,7 @@ type Flux3VideoI2VInputs struct {
 	// Resolution Video resolution class: `hd`, or `fhd`/`qhd`/`uhd` for a higher-resolution result finished by the video upsampler. Exact dimensions vary with the aspect ratio.
 	Resolution *Flux3VideoI2VInputsResolution `json:"resolution,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -1682,7 +1680,7 @@ type Flux3VideoT2VInputs struct {
 	// Resolution Video resolution class: `hd`, or `fhd`/`qhd`/`uhd` for a higher-resolution result finished by the video upsampler. Exact dimensions vary with the aspect ratio.
 	Resolution *Flux3VideoT2VInputsResolution `json:"resolution,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -1734,7 +1732,7 @@ type Flux3VideoUpscaleInputs struct {
 	// Prompt Optional description of the clip's content, steering the enhanced detail. Leave empty for a neutral upscale.
 	Prompt *string `json:"prompt,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// UpscaleFactor Output scaling relative to the source resolution, between 1.5 and 3. The output preserves the source aspect ratio and is capped at a 13.75 MP frame: very large sources are upscaled by less than the requested factor.
@@ -1775,7 +1773,7 @@ type Flux3VideoV2VInputs struct {
 	// Resolution Video resolution class: `hd`, or `fhd`/`qhd`/`uhd` for a higher-resolution result finished by the video upsampler. Exact dimensions vary with the aspect ratio.
 	Resolution *Flux3VideoV2VInputsResolution `json:"resolution,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// StartVideo The video to continue, an http(s) URL or base64 mp4; the generated clip carries on from its final frames.
@@ -1829,7 +1827,7 @@ type Flux3VideoVE2VNamedInputs struct {
 	// Prompt Edit instruction, stripped of surrounding whitespace.
 	Prompt string `json:"prompt"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -1861,9 +1859,7 @@ type FluxDevInputs struct {
 	// PromptUpsampling Whether to perform upsampling on the prompt. If active, automatically modifies the prompt for more creative generation.
 	PromptUpsampling *bool `json:"prompt_upsampling,omitempty"`
 
-	// SafetyTolerance Tolerance level for input and output moderation. Between 0 and 6, 0 being most strict, 6 being least strict.
-	//
-	// Example: 2
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 6.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1915,9 +1911,7 @@ type FluxKontextProInputs struct {
 	// PromptUpsampling Whether to perform upsampling on the prompt. If active, automatically modifies the prompt for more creative generation.
 	PromptUpsampling *bool `json:"prompt_upsampling,omitempty"`
 
-	// SafetyTolerance Tolerance level for input and output moderation. Between 0 and 6, 0 being most strict, 6 being least strict.
-	//
-	// Example: 2
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 6.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -1962,7 +1956,7 @@ type FluxOutpaintingInputs struct {
 	// ReferenceOffsetY Top offset (px) of the reference image's top-left corner on the output canvas. Negative values are allowed. None = center vertically.
 	ReferenceOffsetY *int `json:"reference_offset_y,omitempty"`
 
-	// SafetyTolerance Harm moderation tolerance from 0 to 7, with 0 the strictest. The route and organization determine the approved maximum and per-category ceilings. Unapproved levels return 422 with approved levels.
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 5.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -1992,9 +1986,7 @@ type FluxPro11Inputs struct {
 	// PromptUpsampling Whether to perform upsampling on the prompt. If active, automatically modifies the prompt for more creative generation.
 	PromptUpsampling *bool `json:"prompt_upsampling,omitempty"`
 
-	// SafetyTolerance Tolerance level for input and output moderation. Between 0 and 6, 0 being most strict, 6 being least strict.
-	//
-	// Example: 2
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 6.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility.
@@ -2041,9 +2033,7 @@ type FluxProExpandInputs struct {
 	// Right Number of pixels to expand on the right side of the image
 	Right *int `json:"right,omitempty"`
 
-	// SafetyTolerance Tolerance level for input and output moderation. Between 0 and 6, 0 being most strict, 6 being least strict.
-	//
-	// Example: 2
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 6.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility
@@ -2087,9 +2077,7 @@ type FluxProFillInputs struct {
 	// PromptUpsampling Whether to perform upsampling on the prompt. If active, automatically modifies the prompt for more creative generation
 	PromptUpsampling *bool `json:"prompt_upsampling,omitempty"`
 
-	// SafetyTolerance Tolerance level for input and output moderation. Between 0 and 6, 0 being most strict, 6 being least strict.
-	//
-	// Example: 2
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 6.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility
@@ -2135,9 +2123,7 @@ type FluxUltraInput struct {
 	// Example: false
 	Raw *bool `json:"raw,omitempty"`
 
-	// SafetyTolerance Tolerance level for input and output moderation. Between 0 and 6, 0 being most strict, 6 being least strict.
-	//
-	// Example: 2
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 6.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
 	// Seed Optional seed for reproducibility. If not provided, a random seed will be used.

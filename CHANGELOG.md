@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.1.7, 2026-12-05
+
+- Updated the `SafetyTolerance` field comments on the request types, for example `Flux2Inputs`, `Flux2FlexInputs`, `Flux2KleinInputs`, `Flux31ImageInputs` and `FinetuneFluxUltraInput`. The range is now 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4, 5 or 6 depending on the model.
+- The old comments gave a range of 0 to 7 and said unapproved levels return 422.
+- No exported API changes. Only generated doc comments changed.
+
 ## v0.1.6, 2026-12-04
 
 - Added the FLUX.3.1 image endpoint: `Client.Flux31ImageV1Flux31ImagePost` and `Client.Flux31ImageV1Flux31ImagePostWithBody`, plus `ClientWithResponses.Flux31ImageV1Flux31ImagePostWithResponse` and `ClientWithResponses.Flux31ImageV1Flux31ImagePostWithBodyWithResponse`.
