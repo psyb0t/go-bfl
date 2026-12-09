@@ -209,6 +209,150 @@ func (e Flux31ImageInputsVersion) Valid() bool {
 	}
 }
 
+// Defines values for Flux31VideoInputsAspectRatio0.
+const (
+	Flux31VideoInputsAspectRatio0N11  Flux31VideoInputsAspectRatio0 = "1:1"
+	Flux31VideoInputsAspectRatio0N169 Flux31VideoInputsAspectRatio0 = "16:9"
+	Flux31VideoInputsAspectRatio0N21  Flux31VideoInputsAspectRatio0 = "2:1"
+	Flux31VideoInputsAspectRatio0N219 Flux31VideoInputsAspectRatio0 = "21:9"
+	Flux31VideoInputsAspectRatio0N34  Flux31VideoInputsAspectRatio0 = "3:4"
+	Flux31VideoInputsAspectRatio0N43  Flux31VideoInputsAspectRatio0 = "4:3"
+	Flux31VideoInputsAspectRatio0N916 Flux31VideoInputsAspectRatio0 = "9:16"
+	Flux31VideoInputsAspectRatio0N921 Flux31VideoInputsAspectRatio0 = "9:21"
+)
+
+// Valid indicates whether the value is a known member of the Flux31VideoInputsAspectRatio0 enum.
+func (e Flux31VideoInputsAspectRatio0) Valid() bool {
+	switch e {
+	case Flux31VideoInputsAspectRatio0N11:
+		return true
+	case Flux31VideoInputsAspectRatio0N169:
+		return true
+	case Flux31VideoInputsAspectRatio0N21:
+		return true
+	case Flux31VideoInputsAspectRatio0N219:
+		return true
+	case Flux31VideoInputsAspectRatio0N34:
+		return true
+	case Flux31VideoInputsAspectRatio0N43:
+		return true
+	case Flux31VideoInputsAspectRatio0N916:
+		return true
+	case Flux31VideoInputsAspectRatio0N921:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31VideoInputsAspectRatio1.
+const (
+	Flux31VideoInputsAspectRatio1Auto Flux31VideoInputsAspectRatio1 = "auto"
+)
+
+// Valid indicates whether the value is a known member of the Flux31VideoInputsAspectRatio1 enum.
+func (e Flux31VideoInputsAspectRatio1) Valid() bool {
+	switch e {
+	case Flux31VideoInputsAspectRatio1Auto:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31VideoInputsDuration1.
+const (
+	Flux31VideoInputsDuration1Auto Flux31VideoInputsDuration1 = "auto"
+)
+
+// Valid indicates whether the value is a known member of the Flux31VideoInputsDuration1 enum.
+func (e Flux31VideoInputsDuration1) Valid() bool {
+	switch e {
+	case Flux31VideoInputsDuration1Auto:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31VideoInputsMode.
+const (
+	Flux31VideoInputsModeFast    Flux31VideoInputsMode = "fast"
+	Flux31VideoInputsModeQuality Flux31VideoInputsMode = "quality"
+)
+
+// Valid indicates whether the value is a known member of the Flux31VideoInputsMode enum.
+func (e Flux31VideoInputsMode) Valid() bool {
+	switch e {
+	case Flux31VideoInputsModeFast:
+		return true
+	case Flux31VideoInputsModeQuality:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31VideoInputsResolution.
+const (
+	Flux31VideoInputsResolutionFhd Flux31VideoInputsResolution = "fhd"
+	Flux31VideoInputsResolutionHd  Flux31VideoInputsResolution = "hd"
+	Flux31VideoInputsResolutionQhd Flux31VideoInputsResolution = "qhd"
+	Flux31VideoInputsResolutionUhd Flux31VideoInputsResolution = "uhd"
+)
+
+// Valid indicates whether the value is a known member of the Flux31VideoInputsResolution enum.
+func (e Flux31VideoInputsResolution) Valid() bool {
+	switch e {
+	case Flux31VideoInputsResolutionFhd:
+		return true
+	case Flux31VideoInputsResolutionHd:
+		return true
+	case Flux31VideoInputsResolutionQhd:
+		return true
+	case Flux31VideoInputsResolutionUhd:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31VideoInputsVersion.
+const (
+	Flux31VideoInputsVersionLatest Flux31VideoInputsVersion = "latest"
+)
+
+// Valid indicates whether the value is a known member of the Flux31VideoInputsVersion enum.
+func (e Flux31VideoInputsVersion) Valid() bool {
+	switch e {
+	case Flux31VideoInputsVersionLatest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Flux31VideoReferenceType.
+const (
+	Flux31VideoReferenceTypeAudio Flux31VideoReferenceType = "audio"
+	Flux31VideoReferenceTypeImage Flux31VideoReferenceType = "image"
+	Flux31VideoReferenceTypeVideo Flux31VideoReferenceType = "video"
+)
+
+// Valid indicates whether the value is a known member of the Flux31VideoReferenceType enum.
+func (e Flux31VideoReferenceType) Valid() bool {
+	switch e {
+	case Flux31VideoReferenceTypeAudio:
+		return true
+	case Flux31VideoReferenceTypeImage:
+		return true
+	case Flux31VideoReferenceTypeVideo:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Flux3ImageInputsAspectRatio0.
 const (
 	Flux3ImageInputsAspectRatio0N11  Flux3ImageInputsAspectRatio0 = "1:1"
@@ -1416,6 +1560,93 @@ type Flux31ImageInputsResolution string
 // Flux31ImageInputsVersion Version of the endpoint's behavior.
 type Flux31ImageInputsVersion string
 
+// Flux31VideoInputs One body for every task: text to video with no media, image to video
+// with `start_frame`, or reference to video with `references` (not both).
+type Flux31VideoInputs struct {
+	// AspectRatio Output aspect ratio. `auto` lets the harness choose from the prompt and any inputs.
+	AspectRatio *Flux31VideoInputs_AspectRatio `json:"aspect_ratio,omitempty"`
+
+	// Duration Video duration in whole seconds, 5 to 20. `auto` lets the harness choose from the prompt and any inputs.
+	Duration *Flux31VideoInputs_Duration `json:"duration,omitempty"`
+
+	// Mode Speed and quality trade-off.
+	Mode *Flux31VideoInputsMode `json:"mode,omitempty"`
+
+	// Prompt Free-form prompt describing the video.
+	Prompt string `json:"prompt"`
+
+	// References Reference to video: 1 to 8 references, each {type: image | video | audio, url (http(s)) or base64}; image and audio up to 20 MB, video up to 50 MB. Labelled IMAGE_n / VIDEO_n / AUDIO_n by their order within a type, for the prompt to refer to. Cannot be sent together with `start_frame`.
+	References *[]Flux31VideoReference `json:"references,omitempty"`
+
+	// Resolution Video resolution class: `hd`, or `fhd`/`qhd`/`uhd` for a higher-resolution result finished by the video upsampler.
+	Resolution *Flux31VideoInputsResolution `json:"resolution,omitempty"`
+
+	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
+	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
+
+	// StartFrame Image to video: the first frame of the video, an http(s) URL or base64. Cannot be sent together with `references`.
+	StartFrame *string `json:"start_frame,omitempty"`
+
+	// User Opaque identifier for the end user supplied by the calling platform.
+	User *string `json:"user,omitempty"`
+
+	// Version Endpoint version. `latest` serves the current release.
+	Version *Flux31VideoInputsVersion `json:"version,omitempty"`
+
+	// WebhookSecret Sent back as the X-Webhook-Secret header of the webhook call.
+	WebhookSecret *string `json:"webhook_secret,omitempty"`
+
+	// WebhookUrl URL to receive webhook notifications
+	WebhookUrl *string `json:"webhook_url,omitempty"`
+}
+
+// Flux31VideoInputsAspectRatio0 defines model for Flux31VideoInputs.AspectRatio.0.
+type Flux31VideoInputsAspectRatio0 string
+
+// Flux31VideoInputsAspectRatio1 defines model for Flux31VideoInputs.AspectRatio.1.
+type Flux31VideoInputsAspectRatio1 string
+
+// Flux31VideoInputs_AspectRatio Output aspect ratio. `auto` lets the harness choose from the prompt and any inputs.
+type Flux31VideoInputs_AspectRatio struct {
+	union json.RawMessage
+}
+
+// Flux31VideoInputsDuration0 defines model for Flux31VideoInputs.Duration.0.
+type Flux31VideoInputsDuration0 = int
+
+// Flux31VideoInputsDuration1 defines model for Flux31VideoInputs.Duration.1.
+type Flux31VideoInputsDuration1 string
+
+// Flux31VideoInputs_Duration Video duration in whole seconds, 5 to 20. `auto` lets the harness choose from the prompt and any inputs.
+type Flux31VideoInputs_Duration struct {
+	union json.RawMessage
+}
+
+// Flux31VideoInputsMode Speed and quality trade-off.
+type Flux31VideoInputsMode string
+
+// Flux31VideoInputsResolution Video resolution class: `hd`, or `fhd`/`qhd`/`uhd` for a higher-resolution result finished by the video upsampler.
+type Flux31VideoInputsResolution string
+
+// Flux31VideoInputsVersion Endpoint version. `latest` serves the current release.
+type Flux31VideoInputsVersion string
+
+// Flux31VideoReference One reference, labelled IMAGE_n / VIDEO_n / AUDIO_n by its order
+// among the references of its type.
+type Flux31VideoReference struct {
+	// Base64 Raw base64 or a data URI; set this or url. An audio data URI's mime type sets the file format (raw base64 audio is read as wav).
+	Base64 *string `json:"base64,omitempty"`
+
+	// Type image, video or audio.
+	Type Flux31VideoReferenceType `json:"type"`
+
+	// Url Public http(s) URL; set this or base64.
+	Url *string `json:"url,omitempty"`
+}
+
+// Flux31VideoReferenceType image, video or audio.
+type Flux31VideoReferenceType string
+
 // Flux3ImageInputs defines model for Flux3ImageInputs.
 type Flux3ImageInputs struct {
 	// AspectRatio Output aspect ratio. Under `auto` a ratio the prompt asks for wins, otherwise the output keeps the first reference image's framing; without references the prompt decides, else 1:1.
@@ -2252,6 +2483,11 @@ type Flux31ImageV1Flux31ImagePost200JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// Flux31VideoV1Flux31VideoPost200JSONResponseBody defines parameters for Flux31VideoV1Flux31VideoPost.
+type Flux31VideoV1Flux31VideoPost200JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // FluxDevV1FluxDevPost200JSONResponseBody defines parameters for FluxDevV1FluxDevPost.
 type FluxDevV1FluxDevPost200JSONResponseBody struct {
 	union json.RawMessage
@@ -2373,6 +2609,9 @@ type Flux3VideoV1Flux3VideoPostJSONRequestBody = Flux3VideoInputsBody
 // Flux31ImageV1Flux31ImagePostJSONRequestBody defines body for Flux31ImageV1Flux31ImagePost for application/json ContentType.
 type Flux31ImageV1Flux31ImagePostJSONRequestBody = Flux31ImageInputs
 
+// Flux31VideoV1Flux31VideoPostJSONRequestBody defines body for Flux31VideoV1Flux31VideoPost for application/json ContentType.
+type Flux31VideoV1Flux31VideoPostJSONRequestBody = Flux31VideoInputs
+
 // FluxDevV1FluxDevPostJSONRequestBody defines body for FluxDevV1FluxDevPost for application/json ContentType.
 type FluxDevV1FluxDevPostJSONRequestBody = FluxDevInputs
 
@@ -2476,6 +2715,130 @@ func (t Flux31ImageInputs_Images) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Flux31ImageInputs_Images) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFlux31VideoInputsAspectRatio0 returns the union data inside the Flux31VideoInputs_AspectRatio as a Flux31VideoInputsAspectRatio0
+func (t Flux31VideoInputs_AspectRatio) AsFlux31VideoInputsAspectRatio0() (Flux31VideoInputsAspectRatio0, error) {
+	var body Flux31VideoInputsAspectRatio0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFlux31VideoInputsAspectRatio0 overwrites any union data inside the Flux31VideoInputs_AspectRatio as the provided Flux31VideoInputsAspectRatio0
+func (t *Flux31VideoInputs_AspectRatio) FromFlux31VideoInputsAspectRatio0(v Flux31VideoInputsAspectRatio0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFlux31VideoInputsAspectRatio0 performs a merge with any union data inside the Flux31VideoInputs_AspectRatio, using the provided Flux31VideoInputsAspectRatio0
+func (t *Flux31VideoInputs_AspectRatio) MergeFlux31VideoInputsAspectRatio0(v Flux31VideoInputsAspectRatio0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFlux31VideoInputsAspectRatio1 returns the union data inside the Flux31VideoInputs_AspectRatio as a Flux31VideoInputsAspectRatio1
+func (t Flux31VideoInputs_AspectRatio) AsFlux31VideoInputsAspectRatio1() (Flux31VideoInputsAspectRatio1, error) {
+	var body Flux31VideoInputsAspectRatio1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFlux31VideoInputsAspectRatio1 overwrites any union data inside the Flux31VideoInputs_AspectRatio as the provided Flux31VideoInputsAspectRatio1
+func (t *Flux31VideoInputs_AspectRatio) FromFlux31VideoInputsAspectRatio1(v Flux31VideoInputsAspectRatio1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFlux31VideoInputsAspectRatio1 performs a merge with any union data inside the Flux31VideoInputs_AspectRatio, using the provided Flux31VideoInputsAspectRatio1
+func (t *Flux31VideoInputs_AspectRatio) MergeFlux31VideoInputsAspectRatio1(v Flux31VideoInputsAspectRatio1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Flux31VideoInputs_AspectRatio) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Flux31VideoInputs_AspectRatio) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFlux31VideoInputsDuration0 returns the union data inside the Flux31VideoInputs_Duration as a Flux31VideoInputsDuration0
+func (t Flux31VideoInputs_Duration) AsFlux31VideoInputsDuration0() (Flux31VideoInputsDuration0, error) {
+	var body Flux31VideoInputsDuration0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFlux31VideoInputsDuration0 overwrites any union data inside the Flux31VideoInputs_Duration as the provided Flux31VideoInputsDuration0
+func (t *Flux31VideoInputs_Duration) FromFlux31VideoInputsDuration0(v Flux31VideoInputsDuration0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFlux31VideoInputsDuration0 performs a merge with any union data inside the Flux31VideoInputs_Duration, using the provided Flux31VideoInputsDuration0
+func (t *Flux31VideoInputs_Duration) MergeFlux31VideoInputsDuration0(v Flux31VideoInputsDuration0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFlux31VideoInputsDuration1 returns the union data inside the Flux31VideoInputs_Duration as a Flux31VideoInputsDuration1
+func (t Flux31VideoInputs_Duration) AsFlux31VideoInputsDuration1() (Flux31VideoInputsDuration1, error) {
+	var body Flux31VideoInputsDuration1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFlux31VideoInputsDuration1 overwrites any union data inside the Flux31VideoInputs_Duration as the provided Flux31VideoInputsDuration1
+func (t *Flux31VideoInputs_Duration) FromFlux31VideoInputsDuration1(v Flux31VideoInputsDuration1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFlux31VideoInputsDuration1 performs a merge with any union data inside the Flux31VideoInputs_Duration, using the provided Flux31VideoInputsDuration1
+func (t *Flux31VideoInputs_Duration) MergeFlux31VideoInputsDuration1(v Flux31VideoInputsDuration1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Flux31VideoInputs_Duration) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Flux31VideoInputs_Duration) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -4007,6 +4370,68 @@ func (t *Flux31ImageV1Flux31ImagePost200JSONResponseBody) UnmarshalJSON(b []byte
 	return err
 }
 
+// AsAsyncResponse returns the union data inside the Flux31VideoV1Flux31VideoPost200JSONResponseBody as a AsyncResponse
+func (t Flux31VideoV1Flux31VideoPost200JSONResponseBody) AsAsyncResponse() (AsyncResponse, error) {
+	var body AsyncResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsyncResponse overwrites any union data inside the Flux31VideoV1Flux31VideoPost200JSONResponseBody as the provided AsyncResponse
+func (t *Flux31VideoV1Flux31VideoPost200JSONResponseBody) FromAsyncResponse(v AsyncResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsyncResponse performs a merge with any union data inside the Flux31VideoV1Flux31VideoPost200JSONResponseBody, using the provided AsyncResponse
+func (t *Flux31VideoV1Flux31VideoPost200JSONResponseBody) MergeAsyncResponse(v AsyncResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAsyncWebhookResponse returns the union data inside the Flux31VideoV1Flux31VideoPost200JSONResponseBody as a AsyncWebhookResponse
+func (t Flux31VideoV1Flux31VideoPost200JSONResponseBody) AsAsyncWebhookResponse() (AsyncWebhookResponse, error) {
+	var body AsyncWebhookResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsyncWebhookResponse overwrites any union data inside the Flux31VideoV1Flux31VideoPost200JSONResponseBody as the provided AsyncWebhookResponse
+func (t *Flux31VideoV1Flux31VideoPost200JSONResponseBody) FromAsyncWebhookResponse(v AsyncWebhookResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsyncWebhookResponse performs a merge with any union data inside the Flux31VideoV1Flux31VideoPost200JSONResponseBody, using the provided AsyncWebhookResponse
+func (t *Flux31VideoV1Flux31VideoPost200JSONResponseBody) MergeAsyncWebhookResponse(v AsyncWebhookResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Flux31VideoV1Flux31VideoPost200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Flux31VideoV1Flux31VideoPost200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsAsyncResponse returns the union data inside the FluxDevV1FluxDevPost200JSONResponseBody as a AsyncResponse
 func (t FluxDevV1FluxDevPost200JSONResponseBody) AsAsyncResponse() (AsyncResponse, error) {
 	var body AsyncResponse
@@ -5301,6 +5726,24 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
 	Flux31ImageV1Flux31ImagePost(ctx context.Context, body Flux31ImageV1Flux31ImagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// Flux31VideoV1Flux31VideoPostWithBody Generate a video with FLUX 3.1.
+	//
+	// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+	Flux31VideoV1Flux31VideoPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// Flux31VideoV1Flux31VideoPost Generate a video with FLUX 3.1.
+	//
+	// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+	Flux31VideoV1Flux31VideoPost(ctx context.Context, body Flux31VideoV1Flux31VideoPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FluxDevV1FluxDevPostWithBody Generate an image with FLUX.1 [dev]
 	//
 	// Submits an image generation task with FLUX.1 [dev].
@@ -6064,6 +6507,44 @@ func (c *Client) Flux31ImageV1Flux31ImagePostWithBody(ctx context.Context, conte
 // Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
 func (c *Client) Flux31ImageV1Flux31ImagePost(ctx context.Context, body Flux31ImageV1Flux31ImagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFlux31ImageV1Flux31ImagePostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Flux31VideoV1Flux31VideoPostWithBody Generate a video with FLUX 3.1.
+//
+// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+func (c *Client) Flux31VideoV1Flux31VideoPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlux31VideoV1Flux31VideoPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Flux31VideoV1Flux31VideoPost Generate a video with FLUX 3.1.
+//
+// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+func (c *Client) Flux31VideoV1Flux31VideoPost(ctx context.Context, body Flux31VideoV1Flux31VideoPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlux31VideoV1Flux31VideoPostRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7235,6 +7716,46 @@ func NewFlux31ImageV1Flux31ImagePostRequestWithBody(server string, contentType s
 	return req, nil
 }
 
+// NewFlux31VideoV1Flux31VideoPostRequest calls the generic Flux31VideoV1Flux31VideoPost builder with application/json body
+func NewFlux31VideoV1Flux31VideoPostRequest(server string, body Flux31VideoV1Flux31VideoPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFlux31VideoV1Flux31VideoPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFlux31VideoV1Flux31VideoPostRequestWithBody constructs an http.Request for the Flux31VideoV1Flux31VideoPost method, with any body, and a specified content type
+func NewFlux31VideoV1Flux31VideoPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/flux-3.1-video")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewFluxDevV1FluxDevPostRequest calls the generic FluxDevV1FluxDevPost builder with application/json body
 func NewFluxDevV1FluxDevPostRequest(server string, body FluxDevV1FluxDevPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -8188,6 +8709,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/flux-3.1-image (the `Flux31ImageV1Flux31ImagePost` operationId).
 	Flux31ImageV1Flux31ImagePostWithResponse(ctx context.Context, body Flux31ImageV1Flux31ImagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*Flux31ImageV1Flux31ImagePostResponse, error)
 
+	// Flux31VideoV1Flux31VideoPostWithBodyWithResponse Generate a video with FLUX 3.1.
+	//
+	// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+	Flux31VideoV1Flux31VideoPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Flux31VideoV1Flux31VideoPostResponse, error)
+
+	// Flux31VideoV1Flux31VideoPostWithResponse Generate a video with FLUX 3.1.
+	//
+	// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+	Flux31VideoV1Flux31VideoPostWithResponse(ctx context.Context, body Flux31VideoV1Flux31VideoPostJSONRequestBody, reqEditors ...RequestEditorFn) (*Flux31VideoV1Flux31VideoPostResponse, error)
+
 	// FluxDevV1FluxDevPostWithBodyWithResponse Generate an image with FLUX.1 [dev]
 	//
 	// Submits an image generation task with FLUX.1 [dev].
@@ -9136,6 +9675,54 @@ func (r Flux31ImageV1Flux31ImagePostResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r Flux31ImageV1Flux31ImagePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Flux31VideoV1Flux31VideoPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Flux31VideoV1Flux31VideoPost200JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Flux31VideoV1Flux31VideoPostResponse) GetJSON200() *Flux31VideoV1Flux31VideoPost200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r Flux31VideoV1Flux31VideoPostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r Flux31VideoV1Flux31VideoPostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Flux31VideoV1Flux31VideoPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Flux31VideoV1Flux31VideoPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Flux31VideoV1Flux31VideoPostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -10339,6 +10926,36 @@ func (c *ClientWithResponses) Flux31ImageV1Flux31ImagePostWithResponse(ctx conte
 	return ParseFlux31ImageV1Flux31ImagePostResponse(rsp)
 }
 
+// Flux31VideoV1Flux31VideoPostWithBodyWithResponse Generate a video with FLUX 3.1.
+//
+// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+func (c *ClientWithResponses) Flux31VideoV1Flux31VideoPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Flux31VideoV1Flux31VideoPostResponse, error) {
+	rsp, err := c.Flux31VideoV1Flux31VideoPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlux31VideoV1Flux31VideoPostResponse(rsp)
+}
+
+// Flux31VideoV1Flux31VideoPostWithResponse Generate a video with FLUX 3.1.
+//
+// Submits a video generation task to FLUX 3.1. The task follows from the inputs: text to video with no media, image to video with `start_frame`, or reference to video with `references` (images, videos and audio); not both. `mode` is fast or quality.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/flux-3.1-video (the `Flux31VideoV1Flux31VideoPost` operationId).
+func (c *ClientWithResponses) Flux31VideoV1Flux31VideoPostWithResponse(ctx context.Context, body Flux31VideoV1Flux31VideoPostJSONRequestBody, reqEditors ...RequestEditorFn) (*Flux31VideoV1Flux31VideoPostResponse, error) {
+	rsp, err := c.Flux31VideoV1Flux31VideoPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlux31VideoV1Flux31VideoPostResponse(rsp)
+}
+
 // FluxDevV1FluxDevPostWithBodyWithResponse Generate an image with FLUX.1 [dev]
 //
 // Submits an image generation task with FLUX.1 [dev].
@@ -11257,6 +11874,39 @@ func ParseFlux31ImageV1Flux31ImagePostResponse(rsp *http.Response) (*Flux31Image
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Flux31ImageV1Flux31ImagePost200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFlux31VideoV1Flux31VideoPostResponse parses an HTTP response from a Flux31VideoV1Flux31VideoPostWithResponse call
+func ParseFlux31VideoV1Flux31VideoPostResponse(rsp *http.Response) (*Flux31VideoV1Flux31VideoPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Flux31VideoV1Flux31VideoPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flux31VideoV1Flux31VideoPost200JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

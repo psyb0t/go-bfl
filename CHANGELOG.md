@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.0, 2026-12-09
+
+- Added the FLUX.3.1 video endpoint: `Client.Flux31VideoV1Flux31VideoPost` and `Client.Flux31VideoV1Flux31VideoPostWithBody`, plus `ClientWithResponses.Flux31VideoV1Flux31VideoPostWithResponse` and `ClientWithResponses.Flux31VideoV1Flux31VideoPostWithBodyWithResponse`.
+- Added the request builders `NewFlux31VideoV1Flux31VideoPostRequest` and `NewFlux31VideoV1Flux31VideoPostRequestWithBody`, the parser `ParseFlux31VideoV1Flux31VideoPostResponse`, and the types `Flux31VideoV1Flux31VideoPostResponse`, `Flux31VideoV1Flux31VideoPostJSONRequestBody` and `Flux31VideoV1Flux31VideoPost200JSONResponseBody`.
+- Added the request type `Flux31VideoInputs` and the reference type `Flux31VideoReference`. `Flux31VideoInputs` takes a prompt, `AspectRatio`, `Duration`, `Mode`, `Resolution`, `References` and `Version`. It covers text to video, image to video with a start frame, and reference to video. `References` cannot be sent together with a start frame.
+- Added the enums `Flux31VideoInputsAspectRatio0`, `Flux31VideoInputsMode`, `Flux31VideoInputsResolution`, `Flux31VideoInputsVersion` and `Flux31VideoReferenceType`, each with constants and a `Valid` method. Added the union types `Flux31VideoInputs_AspectRatio` and `Flux31VideoInputs_Duration`, which also accept `auto`.
+- `ClientInterface` and `ClientWithResponsesInterface` gained the four new methods. Code that implements these interfaces, such as a mock, must add them.
+
 ## v0.1.7, 2026-12-05
 
 - Updated the `SafetyTolerance` field comments on the request types, for example `Flux2Inputs`, `Flux2FlexInputs`, `Flux2KleinInputs`, `Flux31ImageInputs` and `FinetuneFluxUltraInput`. The range is now 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4, 5 or 6 depending on the model.
