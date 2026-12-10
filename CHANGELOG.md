@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.1, 2026-12-10
+
+- Updated the `Result` field doc comment on `ResultResponse` and `SettledCostResultResponse`. Successful media results with `sample` or `samples` include `upsampled_prompt`, a string or null, except Cards. Polling and completion webhooks use the same prompt contract. Cards v1 and v2 keep their JSON string in `prompt` without `upsampled_prompt`.
+- No exported API changes. Only generated doc comments and field alignment changed.
+
 ## v0.2.0, 2026-12-09
 
 - Added the FLUX.3.1 video endpoint: `Client.Flux31VideoV1Flux31VideoPost` and `Client.Flux31VideoV1Flux31VideoPostWithBody`, plus `ClientWithResponses.Flux31VideoV1Flux31VideoPostWithResponse` and `ClientWithResponses.Flux31VideoV1Flux31VideoPostWithBodyWithResponse`.

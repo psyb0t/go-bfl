@@ -2394,8 +2394,10 @@ type ResultResponse struct {
 	Id       string                  `json:"id"`
 	Preview  *map[string]interface{} `json:"preview,omitempty"`
 	Progress *float64                `json:"progress,omitempty"`
-	Result   interface{}             `json:"result,omitempty"`
-	Status   StatusResponse          `json:"status"`
+
+	// Result Successful media results containing sample or samples include upsampled_prompt (string or null when unavailable), except Cards. Polling and completion webhooks use the same prompt contract. Each endpoint's existing prompt value or omission is preserved; the two fields may match. Cards v1/v2 retain their JSON string in prompt without upsampled_prompt. Non-media results and pending, failed or moderated responses retain their existing formats.
+	Result interface{}    `json:"result,omitempty"`
+	Status StatusResponse `json:"status"`
 }
 
 // SettledCostResultResponse defines model for SettledCostResultResponse.
@@ -2408,8 +2410,10 @@ type SettledCostResultResponse struct {
 	Id       string                  `json:"id"`
 	Preview  *map[string]interface{} `json:"preview,omitempty"`
 	Progress *float64                `json:"progress,omitempty"`
-	Result   interface{}             `json:"result,omitempty"`
-	Status   StatusResponse          `json:"status"`
+
+	// Result Successful media results containing sample or samples include upsampled_prompt (string or null when unavailable), except Cards. Polling and completion webhooks use the same prompt contract. Each endpoint's existing prompt value or omission is preserved; the two fields may match. Cards v1/v2 retain their JSON string in prompt without upsampled_prompt. Non-media results and pending, failed or moderated responses retain their existing formats.
+	Result interface{}    `json:"result,omitempty"`
+	Status StatusResponse `json:"status"`
 }
 
 // StatusResponse defines model for StatusResponse.
