@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.2, 2026-12-11
+
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12. Go 1.26.12 fixes three standard library vulnerabilities reported by `govulncheck` (GO-2026-7049, GO-2026-7051 and GO-2026-7052).
+- Updated `Dockerfile.dev` to the `golang:1.26.12-trixie` base image and its new digest.
+- Updated the Go version in the setup reference of the `go-bfl` skill.
+- No exported API changes.
+
 ## v0.2.1, 2026-12-10
 
 - Updated the `Result` field doc comment on `ResultResponse` and `SettledCostResultResponse`. Successful media results with `sample` or `samples` include `upsampled_prompt`, a string or null, except Cards. Polling and completion webhooks use the same prompt contract. Cards v1 and v2 keep their JSON string in `prompt` without `upsampled_prompt`.
