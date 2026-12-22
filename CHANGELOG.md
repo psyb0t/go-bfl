@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.3.0, 2026-12-22
+
+- Added the FLUX 3 video upscale v2 endpoint, `POST /v1/flux-tools/video-upscale-v2`: `Client.GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` and `Client.GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBody`, plus `ClientWithResponses.GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithResponse` and `ClientWithResponses.GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBodyWithResponse`.
+- Added the request builders `NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequest` and `NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequestWithBody`, the parser `ParseGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse`, and the types `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse`, `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody` (an alias of `Flux3VideoUpscaleInputs`) and `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody`.
+- `ClientInterface` and `ClientWithResponsesInterface` gained the four new methods. Code that implements these interfaces, such as a mock, must add them.
+- Updated the doc comments on the existing video upscale method and on `Flux3VideoUpscaleInputs`. `UpscaleFactor` now accepts 1 to 5 in creative mode and 1 to 3 in precise mode. The output keeps the clip's frame rate up to 30 fps, and clips up to 60 seconds are accepted. `Prompt` should describe the scene in full sentences, because creative mode skips short phrases and anything about sound.
+
 ## v0.2.2, 2026-12-11
 
 - Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12. Go 1.26.12 fixes three standard library vulnerabilities reported by `govulncheck` (GO-2026-7049, GO-2026-7051 and GO-2026-7052).

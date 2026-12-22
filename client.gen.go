@@ -1957,16 +1957,16 @@ type Flux3VideoUpscaleInputs struct {
 	// Creativity Upscale behavior: 0 preserves the source precisely; 1 allows creative detail enhancement.
 	Creativity *Flux3VideoUpscaleInputsCreativity `json:"creativity,omitempty"`
 
-	// InputVideo The clip to upscale: base64-encoded mp4 (max 50MB) or an http(s) URL. The upscale covers the first 20 seconds; a clip slightly over that is upscaled up to the 20 second mark, and one well over is rejected. At most 2560x1440 (3.7 megapixels) per frame: this endpoint upscales toward 4K, so downscale a larger source before submitting it.
+	// InputVideo The clip to upscale: base64-encoded mp4 (max 50MB) or an http(s) URL. The output keeps the clip's own frames and frame rate up to 30 fps; a faster clip keeps every second frame (or every nth), so 50 fps comes back at 25 fps and 60 fps at 30 fps. Clips up to 60 seconds are upscaled whole; a clip slightly over 60 seconds is upscaled up to that mark, and one well over is rejected. At most 2560x1440 (3.7 megapixels) per frame: this endpoint upscales toward 4K, so downscale a larger source before submitting it.
 	InputVideo string `json:"input_video"`
 
-	// Prompt Optional description of the clip's content, steering the enhanced detail. Leave empty for a neutral upscale.
+	// Prompt Optional description of the clip's content, steering the enhanced detail. Describe the scene in full sentences: creative mode skips phrases of three words or fewer and anything about sound. Leave empty for a neutral upscale.
 	Prompt *string `json:"prompt,omitempty"`
 
 	// SafetyTolerance Harm moderation tolerance from 0 to 6, with 0 the strictest. Without an approved organization moderation policy the maximum is 4.
 	SafetyTolerance *int `json:"safety_tolerance,omitempty"`
 
-	// UpscaleFactor Output scaling relative to the source resolution, between 1.5 and 3. The output preserves the source aspect ratio and is capped at a 13.75 MP frame: very large sources are upscaled by less than the requested factor.
+	// UpscaleFactor Output scaling relative to the source resolution: 1 to 5 in creative mode, 1 to 3 in precise mode; 1 refines the clip at its own size. The output preserves the source aspect ratio and is capped at a 13.75 MP frame, so a source too large for the requested factor is upscaled by less (a 720p source reaches about 3.9x).
 	UpscaleFactor *float64 `json:"upscale_factor,omitempty"`
 
 	// User Opaque identifier for the end user supplied by the calling platform.
@@ -2557,6 +2557,11 @@ type GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post200JSONResponse
 	union json.RawMessage
 }
 
+// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody defines parameters for GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post.
+type GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // GenerateFluxToolsVtoV1V1FluxToolsVtoV1Post200JSONResponseBody defines parameters for GenerateFluxToolsVtoV1V1FluxToolsVtoV1Post.
 type GenerateFluxToolsVtoV1V1FluxToolsVtoV1Post200JSONResponseBody struct {
 	union json.RawMessage
@@ -2654,6 +2659,9 @@ type GenerateFluxToolsVideoEditV1V1FluxToolsVideoEditV1PostJSONRequestBody = Flu
 
 // GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostJSONRequestBody defines body for GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post for application/json ContentType.
 type GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostJSONRequestBody = Flux3VideoUpscaleInputs
+
+// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody defines body for GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post for application/json ContentType.
+type GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody = Flux3VideoUpscaleInputs
 
 // GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostJSONRequestBody defines body for GenerateFluxToolsVtoV1V1FluxToolsVtoV1Post for application/json ContentType.
 type GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostJSONRequestBody = Flux2KleinTryonInputs
@@ -5242,6 +5250,68 @@ func (t *GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post200JSONResp
 	return err
 }
 
+// AsAsyncResponse returns the union data inside the GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody as a AsyncResponse
+func (t GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) AsAsyncResponse() (AsyncResponse, error) {
+	var body AsyncResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsyncResponse overwrites any union data inside the GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody as the provided AsyncResponse
+func (t *GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) FromAsyncResponse(v AsyncResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsyncResponse performs a merge with any union data inside the GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody, using the provided AsyncResponse
+func (t *GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) MergeAsyncResponse(v AsyncResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAsyncWebhookResponse returns the union data inside the GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody as a AsyncWebhookResponse
+func (t GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) AsAsyncWebhookResponse() (AsyncWebhookResponse, error) {
+	var body AsyncWebhookResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsyncWebhookResponse overwrites any union data inside the GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody as the provided AsyncWebhookResponse
+func (t *GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) FromAsyncWebhookResponse(v AsyncWebhookResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsyncWebhookResponse performs a merge with any union data inside the GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody, using the provided AsyncWebhookResponse
+func (t *GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) MergeAsyncWebhookResponse(v AsyncWebhookResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsAsyncResponse returns the union data inside the GenerateFluxToolsVtoV1V1FluxToolsVtoV1Post200JSONResponseBody as a AsyncResponse
 func (t GenerateFluxToolsVtoV1V1FluxToolsVtoV1Post200JSONResponseBody) AsAsyncResponse() (AsyncResponse, error) {
 	var body AsyncResponse
@@ -5966,7 +6036,7 @@ type ClientInterface interface {
 
 	// GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWithBody Upscale a video with FLUX 3.
 	//
-	// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5975,12 +6045,30 @@ type ClientInterface interface {
 
 	// GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post Upscale a video with FLUX 3.
 	//
-	// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/flux-tools/video-upscale-v1 (the `GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post` operationId).
 	GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post(ctx context.Context, body GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBody Upscale a video with FLUX 3 (v2).
+	//
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+	GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post Upscale a video with FLUX 3 (v2).
+	//
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+	GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post(ctx context.Context, body GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostWithBody Virtual try-on
 	//
@@ -7017,7 +7105,7 @@ func (c *Client) GenerateFluxToolsVideoEditV1V1FluxToolsVideoEditV1Post(ctx cont
 
 // GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWithBody Upscale a video with FLUX 3.
 //
-// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 //
 // Takes any type of body and a specified content type.
 //
@@ -7036,13 +7124,51 @@ func (c *Client) GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWit
 
 // GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post Upscale a video with FLUX 3.
 //
-// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/flux-tools/video-upscale-v1 (the `GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post` operationId).
 func (c *Client) GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post(ctx context.Context, body GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBody Upscale a video with FLUX 3 (v2).
+//
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+func (c *Client) GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post Upscale a video with FLUX 3 (v2).
+//
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+func (c *Client) GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post(ctx context.Context, body GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8280,6 +8406,46 @@ func NewGenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostRequestWithB
 	return req, nil
 }
 
+// NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequest calls the generic GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post builder with application/json body
+func NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequest(server string, body GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequestWithBody constructs an http.Request for the GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post method, with any body, and a specified content type
+func NewGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/flux-tools/video-upscale-v2")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGenerateFluxToolsVtoV1V1FluxToolsVtoV1PostRequest calls the generic GenerateFluxToolsVtoV1V1FluxToolsVtoV1Post builder with application/json body
 func NewGenerateFluxToolsVtoV1V1FluxToolsVtoV1PostRequest(server string, body GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -8949,7 +9115,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWithBodyWithResponse Upscale a video with FLUX 3.
 	//
-	// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8958,12 +9124,30 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWithResponse Upscale a video with FLUX 3.
 	//
-	// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/flux-tools/video-upscale-v1 (the `GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post` operationId).
 	GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWithResponse(ctx context.Context, body GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostJSONRequestBody, reqEditors ...RequestEditorFn) (*GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostResponse, error)
+
+	// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBodyWithResponse Upscale a video with FLUX 3 (v2).
+	//
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+	GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse, error)
+
+	// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithResponse Upscale a video with FLUX 3 (v2).
+	//
+	// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+	GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithResponse(ctx context.Context, body GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody, reqEditors ...RequestEditorFn) (*GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse, error)
 
 	// GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostWithBodyWithResponse Virtual try-on
 	//
@@ -10357,6 +10541,54 @@ func (r GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostResponse) Co
 	return ""
 }
 
+type GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse) GetJSON200() *GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -11322,7 +11554,7 @@ func (c *ClientWithResponses) GenerateFluxToolsVideoEditV1V1FluxToolsVideoEditV1
 
 // GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWithBodyWithResponse Upscale a video with FLUX 3.
 //
-// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -11337,7 +11569,7 @@ func (c *ClientWithResponses) GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUps
 
 // GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostWithResponse Upscale a video with FLUX 3.
 //
-// Submits a video upscaling task: 1.5x-3x super-resolution of the source clip (up to 2560x1440 in, 13.75 MP output frames). The upscale covers the first 20 seconds of the source; clips well past that are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. `creativity` selects precise source-faithful upscaling (0) or creative detail enhancement (1).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -11348,6 +11580,36 @@ func (c *ClientWithResponses) GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUps
 		return nil, err
 	}
 	return ParseGenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostResponse(rsp)
+}
+
+// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBodyWithResponse Upscale a video with FLUX 3 (v2).
+//
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+func (c *ClientWithResponses) GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse, error) {
+	rsp, err := c.GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse(rsp)
+}
+
+// GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithResponse Upscale a video with FLUX 3 (v2).
+//
+// Submits a video upscaling task: 1x-5x super-resolution of the source clip, up to 3x in precise mode (up to 2560x1440 in, 13.75 MP output frames), at its own frame rate up to 30 fps, for clips up to 60 seconds; clips well past 60 seconds are rejected. Choose between creative detail enhancement (1) and precise, source-faithful upscaling (0).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/flux-tools/video-upscale-v2 (the `GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post` operationId).
+func (c *ClientWithResponses) GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithResponse(ctx context.Context, body GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostJSONRequestBody, reqEditors ...RequestEditorFn) (*GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse, error) {
+	rsp, err := c.GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse(rsp)
 }
 
 // GenerateFluxToolsVtoV1V1FluxToolsVtoV1PostWithBodyWithResponse Virtual try-on
@@ -12340,6 +12602,39 @@ func ParseGenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1PostResponse(r
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest GenerateFluxToolsVideoUpscaleV1V1FluxToolsVideoUpscaleV1Post200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse parses an HTTP response from a GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostWithResponse call
+func ParseGenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse(rsp *http.Response) (*GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2PostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GenerateFluxToolsVideoUpscaleV2V1FluxToolsVideoUpscaleV2Post200JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
